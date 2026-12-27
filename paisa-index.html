@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14532d"><meta name="description" content="Bilingual daily sales and payment tracker">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Sales Manager | बिक्री रजिस्टर</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17211b;background:#f4f7f4;font-synthesis:none}*{box-sizing:border-box}body{margin:0;padding:16px 14px 40px;max-width:720px;margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px}.brand{font-size:22px;font-weight:850;letter-spacing:-.5px}.sub{font-size:12px;color:#64746a}.card{background:white;border:1px solid #e1e9e2;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #183b1b08}.section-title{font-weight:800;font-size:17px;margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f2f7f2;border-radius:13px;padding:13px}.stat small{display:block;color:#637268;font-size:12px}.stat strong{font-size:23px;display:block;margin-top:4px}.green{color:#168044}.red{color:#c33b35}.muted{color:#6b786e}.product{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #edf1ed}.product:last-child{border:0}.price{font-weight:750;color:#24643c}.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:38px;height:38px;border:1px solid #d5e1d6;border-radius:11px;background:#f7faf7;font-size:21px;color:#14532d}.qty{font-weight:800;min-width:22px;text-align:center;font-size:18px}.total{background:#eff8f0;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-top:14px}.total strong{font-size:28px;color:#176b37}button,.btn{cursor:pointer;border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:750}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pay{background:#168044;color:white}.unpaid{background:#fff1ed;color:#b6382f;border:1px solid #f4d3cc}.primary{background:#14532d;color:white;width:100%;margin-top:12px}.secondary{background:#edf3ee;color:#234b30}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:#536258;font-weight:650}input{width:100%;padding:12px;border:1px solid #d6e0d7;border-radius:11px;font-size:16px;background:white;color:#17211b}input[type=number]{max-width:130px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-item{padding:12px 0;border-bottom:1px solid #edf1ed}.history-item:last-child{border:0}.pill{font-size:11px;font-weight:800;padding:5px 9px;border-radius:30px}.pill.paid{background:#e5f6e9;color:#176b37}.pill.due{background:#fff0ec;color:#b6382f}.small{font-size:12px}.hidden{display:none!important}.notice{font-size:12px;padding:10px 12px;border-radius:10px;background:#fff8e7;color:#785718;line-height:1.5}.tabs{display:flex;gap:8px}.tabs button{flex:1;background:#e9f0ea;color:#33533c}.tabs button.active{background:#14532d;color:white}.empty{text-align:center;padding:18px;color:#718076;font-size:14px}.danger-link{color:#b6382f;background:none;padding:8px}.error{color:#b6382f;font-size:13px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">Sales Manager</div><div class="sub">बिक्री और भुगतान रजिस्टर</div></div><button id="logout" class="secondary hidden">Logout / बाहर</button></header>
+<section id="auth" class="card">
+<h2 class="section-title">Your shared shop account / साझा अकाउंट</h2>
+<p class="muted small">Create an account on one phone, then use the same email and password on your mother's phone. दोनों फोन पर एक ही अकाउंट से लॉगिन करें।</p>
+<div class="field"><label>Email / ईमेल</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>Password / पासवर्ड</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<div class="actions"><button id="signup" class="primary" style="margin:0">Create account</button><button id="login" class="secondary">Login</button></div><p id="authError" class="error"></p>
+</section>
+<main id="app" class="hidden">
+<div id="connectionNote" class="notice hidden"></div>
+<section class="card">
+<div class="row"><h2 class="section-title">Daily Sales / आज की बिक्री</h2><span class="small muted">₹ INR</span></div>
+<div class="field"><label for="saleDate">Date / तारीख</label><input id="saleDate" type="date"></div>
+<div class="product"><div><b>Mobile / मोबाइल</b><div class="price">₹70 each / प्रति पीस</div></div><div class="stepper"><button data-step="mobile" data-delta="-1">−</button><span class="qty" id="mobileQty">0</span><button data-step="mobile" data-delta="1">+</button></div></div>
+<div class="product"><div><b>Carbon / कार्बन</b><div class="price">₹50 each / प्रति पीस</div></div><div class="stepper"><button data-step="carbon" data-delta="-1">−</button><span class="qty" id="carbonQty">0</span><button data-step="carbon" data-delta="1">+</button></div></div>
+<div class="product"><div><b>Switch / स्विच</b><div class="price">₹30 each / प्रति पीस</div></div><div class="stepper"><button data-step="switch" data-delta="-1">−</button><span class="qty" id="switchQty">0</span><button data-step="switch" data-delta="1">+</button></div></div>
+<div class="total"><div><b>Total Sales</b><div class="small muted">कुल बिक्री</div></div><strong id="dailyTotal">₹0</strong></div>
+<div class="actions"><button id="markPaid" class="pay">✓ Pay / जमा</button><button id="markUnpaid" class="unpaid">○ Unpaid / बाकी</button></div>
+<p id="selectedStatus" class="small muted">Status: Not saved / अभी सेव नहीं हुआ</p>
+<button id="saveSale" class="primary">Save today's entry / आज का हिसाब सेव करें</button>
+<p id="saleMessage" class="small muted"></p>
+</section>
+<section class="card">
+<h2 class="section-title">Payment Summary / भुगतान का हिसाब</h2>
+<div class="stats">
+<div class="stat"><small>Total Sales / कुल बिक्री</small><strong id="totalSales">₹0</strong></div>
+<div class="stat"><small>Total Paid / जमा पैसा</small><strong id="totalPaid" class="green">₹0</strong></div>
+<div class="stat"><small>Unpaid / बाकी पैसा</small><strong id="totalDue" class="red">₹0</strong></div>
+<div class="stat"><small>Last Payment / पिछला भुगतान</small><strong id="lastPayment" style="font-size:18px">—</strong><small id="lastPaymentDate">No payment yet / अभी नहीं</small></div>
+</div>
+<div class="field"><label for="paymentAmount">Receive old payment / पुराना बकाया प्राप्त करें</label><input id="paymentAmount" type="number" min="1" step="1" placeholder="Enter amount / रकम डालें"></div>
+<button id="receivePayment" class="primary">Record payment / भुगतान दर्ज करें</button><p id="paymentMessage" class="small muted"></p>
+</section>
+<section class="card"><div class="row"><h2 class="section-title">History / पुराना हिसाब</h2><input id="filterDate" type="date" style="max-width:155px"></div><div id="history"><div class="empty">No entries yet / अभी कोई एंट्री नहीं</div></div></section>
+<section class="card"><h2 class="section-title">Payment History / भुगतान इतिहास</h2><div id="payments"><div class="empty">No payments yet / अभी भुगतान नहीं</div></div></section>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, doc, setDoc, getDocs, onSnapshot, query, orderBy, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+// Add your Firebase web app settings here to enable secure online sync on both phones.
+const firebaseConfig = {
+  apiKey: 'AIzaSyB2Yp6RyK2r_NKUV5CaRvkHphU018k9-eo',
+  authDomain: 'paisa-57400.firebaseapp.com',
+  projectId: 'paisa-57400',
+  storageBucket: 'paisa-57400.firebasestorage.app',
+  messagingSenderId: '653267677343',
+  appId: '1:653267677343:web:c9c656367570054bc4b2aa',
+  measurementId: 'G-E3MZS2W5X1'
+};
+const configured = !Object.values(firebaseConfig).some(v => String(v).startsWith('YOUR_'));
+let auth,db,user,entries=[],payments=[],unsubs=[];
+const $=id=>document.getElementById(id); const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+let qty={mobile:0,carbon:0,switch:0},status='unpaid';
+const prices={mobile:70,carbon:50,switch:30};
+const total=()=>qty.mobile*70+qty.carbon*50+qty.switch*30;
+const today=()=>new Date().toLocaleDateString('en-CA');
+$('saleDate').value=today();
+function showError(el,e){$(el).textContent=e?.message||String(e)}
+function resetQty(){qty={mobile:0,carbon:0,switch:0};renderQty();status='unpaid';updateStatus()}
+function renderQty(){for(const k in qty)$(k+'Qty').textContent=qty[k];$('dailyTotal').textContent=money(total())}
+function updateStatus(){ $('selectedStatus').textContent='Selected: '+(status==='paid'?'Paid / जमा':'Unpaid / बाकी'); $('markPaid').style.opacity=status==='paid'?'1':'.78';$('markUnpaid').style.opacity=status==='unpaid'?'1':'.78'; }
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const k=b.dataset.step;qty[k]=Math.max(0,qty[k]+Number(b.dataset.delta));renderQty()});
+$('markPaid').onclick=()=>{status='paid';updateStatus()};$('markUnpaid').onclick=()=>{status='unpaid';updateStatus()};
+function stopListeners(){unsubs.forEach(f=>f());unsubs=[]}
+function listen(){stopListeners();const ep=collection(db,'users',user.uid,'entries'),pp=collection(db,'users',user.uid,'payments');unsubs.push(onSnapshot(query(ep,orderBy('date','desc')) ,s=>{entries=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>showError('saleMessage',e)));unsubs.push(onSnapshot(query(pp,orderBy('createdAt','desc')),s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>showError('paymentMessage',e)))}
+function renderAll(){const sales=entries.reduce((a,e)=>a+Number(e.total||0),0),paid=entries.reduce((a,e)=>a+Number(e.paidAmount||0),0);$('totalSales').textContent=money(sales);$('totalPaid').textContent=money(paid);$('totalDue').textContent=money(Math.max(0,sales-paid));const last=payments[0];$('lastPayment').textContent=last?money(last.amount):'—';$('lastPaymentDate').textContent=last?last.date:'No payment yet / अभी नहीं';renderHistory();renderPayments()}
+function renderHistory(){const f=$('filterDate').value;const list=entries.filter(e=>!f||e.date===f);$('history').innerHTML=list.length?list.map(e=>`<div class="history-item"><div class="row"><b>${e.date}</b><span class="pill ${e.paidAmount>=e.total?'paid':'due'}">${e.paidAmount>=e.total?'Paid / जमा':e.paidAmount>0?'Partial / कुछ जमा':'Unpaid / बाकी'}</span></div><div class="small muted">Mobile ${e.mobile||0} · Carbon ${e.carbon||0} · Switch ${e.switch||0}</div><div class="row" style="margin-top:6px"><b>${money(e.total)}</b><span class="small">Paid ${money(e.paidAmount||0)} · Due ${money(e.total-(e.paidAmount||0))}</span></div><button class="secondary small" data-edit="${e.date}" style="margin-top:8px;padding:7px 10px">Load / खोलें</button></div>`).join(''):'<div class="empty">No entries for this date / इस तारीख की एंट्री नहीं</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>loadEntry(b.dataset.edit))}
+function renderPayments(){$('payments').innerHTML=payments.length?payments.map(p=>`<div class="history-item"><div class="row"><b>${p.date}</b><b class="green">+ ${money(p.amount)}</b></div><div class="small muted">Received payment / भुगतान प्राप्त हुआ</div></div>`).join(''):'<div class="empty">No payments yet / अभी भुगतान नहीं</div>'}
+function loadEntry(date){const e=entries.find(x=>x.date===date);if(!e)return;$('saleDate').value=e.date;qty={mobile:e.mobile||0,carbon:e.carbon||0,switch:e.switch||0};status=e.paidAmount>=e.total?'paid':'unpaid';renderQty();updateStatus();$('saleMessage').textContent='Loaded existing entry. Save to update it. / पुरानी एंट्री खुल गई।';window.scrollTo({top:0,behavior:'smooth'})}
+$('filterDate').onchange=renderHistory;
+$('saveSale').onclick=async()=>{if(!user)return;const date=$('saleDate').value;if(!date){$('saleMessage').textContent='Choose a date / तारीख चुनें';return}const sum=total();try{const ref=doc(db,'users',user.uid,'entries',date);await runTransaction(db,async tx=>{const snap=await tx.get(ref);const old=snap.exists()?snap.data():null;const oldPaid=old?Number(old.paidAmount||0):0;const paidAmount=status==='paid'?sum:0;tx.set(ref,{date,mobile:qty.mobile,carbon:qty.carbon,switch:qty.switch,total:sum,paidAmount,updatedAt:serverTimestamp(),createdAt:old?.createdAt||serverTimestamp()});if(paidAmount>oldPaid){const p=doc(collection(db,'users',user.uid,'payments'));tx.set(p,{amount:paidAmount-oldPaid,date,createdAt:serverTimestamp(),note:'Daily sale marked paid / दैनिक बिक्री जमा'})}});$('saleMessage').textContent='Saved successfully / हिसाब सेव हो गया';}
+catch(e){showError('saleMessage',e)}};
+$('receivePayment').onclick=async()=>{const amount=Math.floor(Number($('paymentAmount').value));if(!amount||amount<1){$('paymentMessage').textContent='Enter a valid amount / सही रकम डालें';return}const due=entries.reduce((a,e)=>a+Number(e.total||0)-Number(e.paidAmount||0),0);if(amount>due){$('paymentMessage').textContent='Amount is greater than unpaid balance / रकम बाकी से ज्यादा है';return}try{await runTransaction(db,async tx=>{const refs=entries.filter(e=>e.total>e.paidAmount).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>doc(db,'users',user.uid,'entries',e.date));const snaps=[];for(const r of refs)snaps.push(await tx.get(r));let left=amount;snaps.forEach((s,i)=>{if(!s.exists()||left<=0)return;const d=s.data(),owed=d.total-(d.paidAmount||0),add=Math.min(owed,left);tx.update(refs[i],{paidAmount:(d.paidAmount||0)+add,updatedAt:serverTimestamp()});left-=add});const p=doc(collection(db,'users',user.uid,'payments'));tx.set(p,{amount,date:today(),createdAt:serverTimestamp()})});$('paymentAmount').value='';$('paymentMessage').textContent='Payment recorded / भुगतान दर्ज हो गया';}catch(e){showError('paymentMessage',e)}};
+$('signup').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('email').value,$('password').value);$('authError').textContent=''}catch(e){showError('authError',e)}};
+$('login').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('password').value);$('authError').textContent=''}catch(e){showError('authError',e)}};
+$('logout').onclick=()=>signOut(auth);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,u=>{user=u;$('auth').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);$('logout').classList.toggle('hidden',!u);if(u)listen();else stopListeners()})}else{$('connectionNote').classList.remove('hidden');$('connectionNote').textContent='Setup required: add Firebase project settings to enable online shared records. Follow SETUP.md in the app package. / ऑनलाइन सिंक चालू करने के लिए SETUP गाइड देखें।';$('signup').disabled=true;$('login').disabled=true;$('authError').textContent='Firebase setup is not complete yet. / Firebase सेटअप अभी बाकी है।'}
+</script>
+</body></html>
